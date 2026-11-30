@@ -17,6 +17,11 @@ jobs:
         run: node tools/security-check.mjs
       - name: Release consistency
         run: node tools/release-check.mjs
+      # Structure and contrast on every landing page: one h1, alt text, a skip
+      # link, focus styles, no positive tabindex, and the WCAG ratios of the
+      # semantic colour pairs, read from the stylesheet itself.
+      - name: Landing accessibility
+        run: node tools/a11y-check.mjs
       - name: Android resource XML
         run: python3 tools/check_xml.py
       - name: Landing smoke test
