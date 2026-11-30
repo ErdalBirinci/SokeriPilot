@@ -29,6 +29,13 @@ jobs:
           node-version: 20
       - name: Stage landing/ for the /SokeriPilot/ subpath
         run: node tools/pages-build.mjs _site
+      # Every link on the staged pages, internal paths against _site/ and
+      # external URLs against the network. Shared with the other Sokeri repos.
+      - name: Published links
+        uses: ErdalBirinci/Sokeri/.github/actions/doc-links@main
+        with:
+          dir: _site
+          base: /SokeriPilot/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
