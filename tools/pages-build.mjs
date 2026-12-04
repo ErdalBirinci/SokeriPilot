@@ -17,6 +17,28 @@ fs.cpSync(source, out, { recursive: true });
 fs.rmSync(path.join(out, "_headers"), { force: true });
 fs.writeFileSync(path.join(out, ".nojekyll"), "");
 
+// status.json is a build artefact: the hub's project card fetches it for the
+// version chip, so it has to name the release the landing actually publishes.
+// It was a committed copy of this object and went stale between releases;
+// reading releases.json makes a version bump enough.
+const releases = JSON.parse(fs.readFileSync(path.join(source, "releases.json"), "utf8"));
+if (!/^\d+\.\d+\.\d+$/.test(releases.current)) {
+  throw new Error(`releases.json current is not a version: ${releases.current}`);
+}
+fs.writeFileSync(
+  path.join(out, "status.json"),
+  `${JSON.stringify(
+    {
+      name: "SokeriPilot",
+      title: "SokeriPilot",
+      url: "https://erdalbirinci.github.io/SokeriPilot/",
+      version: releases.current,
+    },
+    null,
+    2
+  )}\n`
+);
+
 const policy = /Content-Security-Policy:\s*(.+)/.exec(
   fs.readFileSync(path.join(source, "_headers"), "utf8")
 )?.[1];
@@ -61,7 +83,14 @@ if (escaped.length) {
   throw new Error(`root-absolute paths left in: ${escaped.map((f) => path.relative(out, f)).join(", ")}`);
 }
 
-for (const required of ["index.html", "404.html", "download/index.html", "install/index.html", "privacy/index.html"]) {
+for (const required of [
+  "index.html",
+  "404.html",
+  "download/index.html",
+  "install/index.html",
+  "privacy/index.html",
+  "status.json",
+]) {
   if (!fs.existsSync(path.join(out, required))) throw new Error(`missing ${required}`);
 }
 
