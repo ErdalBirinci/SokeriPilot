@@ -70,12 +70,12 @@
 
 .float-card__tag--coral {
   background: var(--coral-soft);
-  color: var(--coral);
+  color: var(--coral-ink);
 }
 
 .float-card__tag--amber {
   background: var(--amber-soft);
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 
 .float-card--prediction {
@@ -347,12 +347,12 @@
 
 .ph-pill--coral {
   background: var(--coral-soft);
-  color: var(--coral);
+  color: var(--coral-ink);
 }
 
 .ph-pill--amber {
   background: var(--amber-soft);
-  color: var(--amber);
+  color: var(--amber-ink);
 }
 
 .ph-value {

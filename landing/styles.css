@@ -8,7 +8,7 @@
   --surface: #ffffff;
   --ink: #081815;
   --ink-2: #33473f;
-  --muted: #627870;
+  --muted: #5c726a;
 
   --mint: #0e9f7c;
   /* Darker ramp for text-on-mint buttons: white labels stay above 4.5:1. */
@@ -20,8 +20,12 @@
   --sky-soft: #e7f1fd;
   --amber: #b8791a;
   --amber-soft: #fbefd8;
+  /* Text colours for the soft chips: the accents above are tuned for shapes and
+     hovers, and at 9.5px they fall just short of 4.5:1 on their own tint. */
+  --amber-ink: #8f5a0c;
   --coral: #c4443f;
   --coral-soft: #fce7e5;
+  --coral-ink: #b23c37;
 
   --line: rgba(8, 24, 21, 0.09);
   --line-strong: rgba(8, 24, 21, 0.14);
