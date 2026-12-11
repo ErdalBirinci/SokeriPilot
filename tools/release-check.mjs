@@ -235,14 +235,15 @@ check("release: social preview points at the live site", () => {
   assert(html.includes(`<link rel="canonical" href="${origin}/">`), "canonical URL is missing");
   assert(html.includes(`property="og:url" content="${origin}/"`), "og:url is missing");
   assert(
-    html.includes(`property="og:image" content="${origin}/assets/android-auto.jpg"`),
-    "og:image does not point at the hero image"
+    html.includes(`property="og:image" content="${origin}/og.jpg"`),
+    "og:image does not point at the family share card"
   );
   assert(
-    html.includes(`name="twitter:image" content="${origin}/assets/android-auto.jpg"`),
+    html.includes(`name="twitter:image" content="${origin}/og.jpg"`),
     "twitter:image is missing"
   );
-  assert(html.includes('property="og:image:width" content="1392"'), "og:image:width is missing");
+  assert(html.includes('property="og:image:width" content="1200"'), "og:image:width is missing");
+  assert(html.includes('property="og:image:height" content="630"'), "og:image:height is missing");
   assert(html.includes('name="twitter:card" content="summary_large_image"'), "twitter:card is missing");
   return origin;
 });
