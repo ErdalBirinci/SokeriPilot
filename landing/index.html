@@ -44,11 +44,12 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
 
-  <div class="announce">
+  <div class="announce" data-announce-version="1.2.1">
     <div class="container announce__inner">
       <span class="announce__tag">1.2.1</span>
-      <p>The app is now SokeriPilot: same code and signing key, so it updates over 1.2.0 in place. 1.2 brought low and high warnings before they happen, a 90-minute trend line, your sensor's own status, urgent-low acknowledgement, Health Connect and a settings backup.</p>
+      <p>Same app, new name: 1.2.1 updates in place over 1.2.0.</p>
       <a href="#whats-new">See what's new</a>
+      <button class="announce__close" type="button" aria-label="Dismiss this release note">×</button>
     </div>
   </div>
 
@@ -79,9 +80,25 @@
 
       <a class="family-link" href="https://erdalbirinci.github.io/SokeriLabs/" aria-label="Sokeri Labs home">Labs</a>
 
-      <a class="btn btn--sm btn--primary" href="#download">Download APK</a>
+      <a class="btn btn--sm btn--primary nav__download" href="#download">Download APK</a>
+
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Open sections">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
+
+    <nav class="nav__mobile" id="nav-mobile" aria-label="Sections" hidden>
+      <a href="#screens">App screens</a>
+      <a href="#cockpit">In the car</a>
+      <a href="#detail">Every signal</a>
+      <a href="#security">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="nav__mobile-cta" href="#download">Download APK</a>
+    </nav>
   </header>
+  <div class="nav__scrim" hidden></div>
 
   <main id="main">
     <section class="hero" id="top">
@@ -90,11 +107,8 @@
           <p class="eyebrow"><span class="eyebrow__dot"></span> Android Auto · Type 1 diabetes</p>
           <h1>Your glucose <span class="grad">in sight</span>, your eyes on the road.</h1>
           <p class="lede">
-            Maps, music and calls stay exactly as they are in Android Auto. SokeriPilot adds your
-            CGM data as a silent car notification and a one-tap cockpit.
-            Reads the CGM app you already use, automatically — one system permission, nothing to configure inside it.
-            xDrip+ broadcasts and your own Nightscout server stay optional. No dosing advice, no data selling.
-            1.2 adds warnings before you leave range, a live trend line and your sensor's own status.
+            Maps, music and calls stay exactly as they are. SokeriPilot adds your CGM value,
+            trend and band as a silent car notification and a one-tap cockpit.
           </p>
           <div class="hero__actions">
             <a class="btn btn--primary" href="download/SokeriPilot-1.2.1.apk" download>
@@ -103,6 +117,7 @@
             </a>
             <a class="btn btn--ghost" href="#cockpit">Explore the cockpit</a>
           </div>
+          <p class="hero__req">Android 8+ · Android Auto · a CGM app</p>
           <ul class="chips" aria-label="Highlights">
             <li class="chip">Any CGM app</li>
             <li class="chip">Nightscout</li>
@@ -196,7 +211,7 @@
           </p>
         </div>
 
-        <div class="screens" role="region" aria-label="Screenshots of the cockpit, alerts and export" tabindex="0">
+        <div class="screens" id="screens-track" role="region" aria-label="Screenshots of the cockpit, alerts and export" tabindex="0">
           <div class="phone-slot phone-slot--left reveal">
             <article class="phone phone--left" aria-hidden="true">
               <div class="phone__frame">
@@ -306,6 +321,12 @@
             </article>
             <p class="phone__label"><span>03</span> Health Connect and settings backup</p>
           </div>
+        </div>
+
+        <div class="screens__bar" data-screens-bar hidden>
+          <button type="button" class="screens__nav" data-screens-prev aria-label="Previous screen">←</button>
+          <span class="screens__count" data-screens-count aria-live="polite">1 / 3</span>
+          <button type="button" class="screens__nav" data-screens-next aria-label="Next screen">→</button>
         </div>
       </div>
     </section>

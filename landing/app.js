@@ -80,6 +80,113 @@
     window.addEventListener("resize", syncShotScale, { passive: true });
   }
 
+
+  /* Dismissible release note. The landing page may not use browser storage
+     (tools/security-check.mjs), so the dismissal lasts for this visit only. */
+  var announce = document.querySelector(".announce");
+  if (announce) {
+    var announceClose = announce.querySelector(".announce__close");
+    if (announceClose) {
+      announceClose.addEventListener("click", function () {
+        announce.hidden = true;
+      });
+    }
+  }
+
+  /* Mobile section menu */
+  var menuButton = document.querySelector(".nav__menu");
+  var mobileNav = document.getElementById("nav-mobile");
+  var scrim = document.querySelector(".nav__scrim");
+
+  if (menuButton && mobileNav) {
+    var setMenu = function (open, returnFocus) {
+      menuButton.setAttribute("aria-expanded", open ? "true" : "false");
+      menuButton.setAttribute("aria-label", open ? "Close sections" : "Open sections");
+      mobileNav.hidden = !open;
+      if (scrim) scrim.hidden = !open;
+      if (open) {
+        var first = mobileNav.querySelector("a");
+        if (first) first.focus();
+      } else if (returnFocus) {
+        menuButton.focus();
+      }
+    };
+
+    menuButton.addEventListener("click", function () {
+      setMenu(menuButton.getAttribute("aria-expanded") !== "true", false);
+    });
+
+    mobileNav.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setMenu(false, false);
+      });
+    });
+
+    if (scrim) {
+      scrim.addEventListener("click", function () {
+        setMenu(false, true);
+      });
+    }
+
+    document.addEventListener("keydown", function (event) {
+      if (mobileNav.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenu(false, true);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      var focusables = Array.prototype.slice.call(mobileNav.querySelectorAll("a"));
+      if (!focusables.length) return;
+      var first = focusables[0];
+      var last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 860 && !mobileNav.hidden) setMenu(false, false);
+    });
+  }
+
+  /* Screenshot carousel: counter and buttons on narrow screens */
+  var screens = document.getElementById("screens-track");
+  var screensBar = document.querySelector(".screens__bar");
+  var screensCount = document.querySelector("[data-screens-count]");
+  var screensPrev = document.querySelector("[data-screens-prev]");
+  var screensNext = document.querySelector("[data-screens-next]");
+
+  if (screens && screensBar && screensCount && screensPrev && screensNext) {
+    var slots = Array.prototype.slice.call(screens.querySelectorAll(".phone-slot"));
+    var syncScreens = function () {
+      var overflow = screens.scrollWidth > screens.clientWidth + 2;
+      screensBar.hidden = !overflow || slots.length < 2;
+      if (!overflow || !slots.length) return;
+      var step = slots[0].getBoundingClientRect().width + 18;
+      var index = Math.min(slots.length - 1, Math.max(0, Math.round(screens.scrollLeft / step)));
+      screensCount.textContent = (index + 1) + " / " + slots.length;
+      screensPrev.disabled = screens.scrollLeft <= 2;
+      screensNext.disabled = screens.scrollLeft >= screens.scrollWidth - screens.clientWidth - 2;
+    };
+    var scheduleScreens = function () {
+      window.requestAnimationFrame(syncScreens);
+    };
+    screens.addEventListener("scroll", scheduleScreens, { passive: true });
+    window.addEventListener("resize", scheduleScreens, { passive: true });
+    screensPrev.addEventListener("click", function () {
+      screens.scrollBy({ left: -screens.clientWidth * 0.82, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+    screensNext.addEventListener("click", function () {
+      screens.scrollBy({ left: screens.clientWidth * 0.82, behavior: reduceMotion.matches ? "auto" : "smooth" });
+    });
+    syncScreens();
+  }
+
   /* Footer year */
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

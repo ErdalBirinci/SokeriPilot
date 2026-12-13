@@ -2242,3 +2242,152 @@ p.guide__note {
     padding: 18px 18px;
   }
 }
+
+/* Mobile section menu, dismissible release note, carousel controls */
+.nav__download {
+  min-height: 44px;
+}
+
+.nav__menu {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.nav__menu:hover {
+  border-color: currentColor;
+}
+
+.nav__mobile {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  gap: 2px;
+  padding: 10px max(14px, calc((100% - var(--container)) / 2)) 18px;
+  background: #f7fbf9;
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 22px 40px -30px rgba(8, 24, 21, 0.55);
+}
+
+.nav__mobile a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.nav__mobile .nav__mobile-cta {
+  justify-content: center;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--mint-ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.nav__scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  background: rgba(8, 24, 21, 0.3);
+}
+
+.announce__close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.announce__close:hover {
+  background: rgba(8, 24, 21, 0.08);
+}
+
+.hero__req {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.screens__bar {
+  display: none;
+}
+
+.screens__bar[hidden] {
+  display: none;
+}
+
+.screens__nav {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.screens__nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.screens__count {
+  min-width: 52px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+
+@media (max-width: 980px) {
+  .screens__bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 4px;
+  }
+}
+
+@media (max-width: 860px) {
+  .nav__menu {
+    display: grid;
+  }
+
+  .nav__download {
+    display: none;
+  }
+}
+
+.nav__mobile[hidden],
+.nav__scrim[hidden] {
+  display: none;
+}
